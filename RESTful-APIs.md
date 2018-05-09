@@ -9,7 +9,7 @@ http://gis.cas.sc.edu/scovas/QueryClimate?operation=CheckStatus&uid=YourQueryId
 ```
 * RESTful API for retrieving the query result once the query status shows "Finished".
 ```sql
-http://gis.cas.sc.edu/climateci/scovas?operation=RetrieveResult&uid=YourQueryId
+http://gis.cas.sc.edu/scovas/QueryClimate?operation=RetrieveResult&uid=YourQueryId
 ```
 * You can visualize/explore the result in the SCOVAS Portal.
 ```sql
