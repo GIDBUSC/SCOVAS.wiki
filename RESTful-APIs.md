@@ -1,0 +1,13 @@
+RESTful API for checking the query status once the query is submitted.
+
+http://gis.cas.sc.edu/scovas/QueryClimate?operation=CheckStatus&uid=YourQueryId
+
+RESTful API for retrieving the query result once the query status shows "Finished".
+
+http://gis.cas.sc.edu/climateci/scovas?operation=RetrieveResult&uid=YourQueryId
+
+You can visualize/explore the result in the SCOVAS Portal.
+
+http://gis.cas.sc.edu/scovas?uid=YourQueryId
+
+### For examples of how to submit a query, check query status and retrieve query result, go to http://gis.cas.sc.edu/scovas/query_api_test.html
