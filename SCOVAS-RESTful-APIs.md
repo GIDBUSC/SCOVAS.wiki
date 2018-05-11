@@ -14,7 +14,7 @@ http://gis.cas.sc.edu/scovas/QueryClimate?operation=CheckStatus&uid=152604176303
 ### Use this API to retrieve the query result once the query status shows "Finished".
 Syntax
 ```sql
-Syntax: http://gis.cas.sc.edu/scovas/QueryClimate?operation=RetrieveResult&uid=YourQueryId
+http://gis.cas.sc.edu/scovas/QueryClimate?operation=RetrieveResult&uid=YourQueryId
 ```
 Example<br>
 http://gis.cas.sc.edu/scovas/QueryClimate?operation=RetrieveResult&uid=1526041763034
