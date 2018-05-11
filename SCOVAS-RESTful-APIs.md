@@ -3,23 +3,29 @@ For examples of how to submit a query, check query status and retrieve query res
 
 ***
 
-* Use this API to check the query status once the query is submitted.
+### Use this API to check the query status once the query is submitted.
+Syntax
 ```sql
-Syntax: http://gis.cas.sc.edu/scovas/QueryClimate?operation=CheckStatus&uid=YourQueryId
+http://gis.cas.sc.edu/scovas/QueryClimate?operation=CheckStatus&uid=YourQueryId
 ```
-Example: http://gis.cas.sc.edu/scovas/QueryClimate?operation=CheckStatus&uid=1526041763034
+Example<br>
+http://gis.cas.sc.edu/scovas/QueryClimate?operation=CheckStatus&uid=1526041763034
 
-* Use this API to retrieve the query result once the query status shows "Finished".
+### Use this API to retrieve the query result once the query status shows "Finished".
+Syntax
 ```sql
 Syntax: http://gis.cas.sc.edu/scovas/QueryClimate?operation=RetrieveResult&uid=YourQueryId
 ```
-Example: http://gis.cas.sc.edu/scovas/QueryClimate?operation=RetrieveResult&uid=1526041763034
+Example<br>
+http://gis.cas.sc.edu/scovas/QueryClimate?operation=RetrieveResult&uid=1526041763034
 
-* You can visualize/explore the result in the SCOVAS Portal.
+### You can visualize/explore the result in the SCOVAS Portal.
+Syntax
 ```sql
 http://gis.cas.sc.edu/scovas?id=YourQueryId
 ```
-Example: http://gis.cas.sc.edu/scovas?id=1526041763034
+Example<br>
+http://gis.cas.sc.edu/scovas?id=1526041763034
 
 
 
