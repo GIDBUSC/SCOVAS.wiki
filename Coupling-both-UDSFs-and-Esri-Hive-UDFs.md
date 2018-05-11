@@ -13,4 +13,4 @@ where ST_contains(a.boundaryshape,ST_Point(b.longitude,b.latitude))
 group by a.fips_cntry
 VISUALIZE AS vis.ChoroplethMap
 ```
-More information about Esri Hive Spaital UDFs can be found at:
+More information about Esri Hive Spaital UDFs can be found at:https://github.com/Esri/spatial-framework-for-hadoop/wiki/Hive-Spatial
