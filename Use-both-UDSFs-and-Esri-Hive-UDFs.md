@@ -1,6 +1,6 @@
 #### You can use both UDSFs and Esri Hive Spatial functions(UDF) in SCOVAS seamlessly
 Following example shows the zonal statistics of NASA MERRA data using the world countries as the zone input. 
-* Example:
+* Example: http://gis.cas.sc.edu/scovas?id=1513521546674
 ```sql
 drop view if exists gridpoint;
 create view gridpoint as 
