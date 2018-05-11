@@ -1,4 +1,4 @@
-#### You can use both UDSFs and Esri Hive Spatial functions(UDF) in SCOVAS seamlessly for more advanced spatial analysis.
+#### You can use both UDSFs and Esri Hive Spatial functions(UDF) in SCOVAS seamlessly
 Following example shows the zonal statistics of NASA MERRA data using the world countries as the zone input. 
 * Example:
 ```sql
@@ -13,4 +13,4 @@ where ST_contains(a.boundaryshape,ST_Point(b.longitude,b.latitude))
 group by a.fips_cntry
 VISUALIZE AS vis.ChoroplethMap
 ```
-More information about Esri Hive Spaital UDFs can be found at:https://github.com/Esri/spatial-framework-for-hadoop/wiki/Hive-Spatial
+More information about Esri Hive Spaital UDFs can be found at: https://github.com/Esri/spatial-framework-for-hadoop/wiki/Hive-Spatial
