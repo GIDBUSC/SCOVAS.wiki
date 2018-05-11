@@ -3,13 +3,13 @@ For examples of how to submit a query, check query status and retrieve query res
 
 ***
 
-* RESTful API for checking the query status once the query is submitted.
+* Use this API to check the query status once the query is submitted.
 ```sql
 Syntax: http://gis.cas.sc.edu/scovas/QueryClimate?operation=CheckStatus&uid=YourQueryId
 ```
 Example: http://gis.cas.sc.edu/scovas/QueryClimate?operation=CheckStatus&uid=1526041763034
 
-* RESTful API for retrieving the query result once the query status shows "Finished".
+* Use this API to retrieve the query result once the query status shows "Finished".
 ```sql
 Syntax: http://gis.cas.sc.edu/scovas/QueryClimate?operation=RetrieveResult&uid=YourQueryId
 ```
