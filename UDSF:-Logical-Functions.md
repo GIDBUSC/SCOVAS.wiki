@@ -1,16 +1,3 @@
-## Logical Operations for two grids
-Returns a new grid with each cell value equals to the boolean result(1 for true, 0 for false) of the logical comparison.
-### GreaterThan
-* Syntax: `GreaterThan(grid1,grid2)`
-### GreaterEqualThan
-* Syntax: `GreaterEqualThan(grid1,grid2)`
-### LessThanCons
-* Syntax: `LessThan(grid1,grid2)`
-### LessEqualThan
-* Syntax: `LessEqualThan(grid1,grid2)`
-### EqualTo
-* Syntax: `EqualTo(grid1,grid2)`
-
 ## Logical Operations between a grid and a primitive value
 Returns a new grid with each cell value equals to the boolean result(1 for true, 0 for false) of the logical comparison.
 ### GreaterThanCons
@@ -39,3 +26,16 @@ Render(Sum_T(GreaterThanCons(grid,305.37))) AS extreme_days_each_cell
 FROM dailymean   
 GROUP BY year,month ORDER BY year,month
 ```
+
+## Logical Operations for two grids
+Returns a new grid with each cell value equals to the boolean result(1 for true, 0 for false) of the logical comparison.
+### GreaterThan
+* Syntax: `GreaterThan(grid1,grid2)`
+### GreaterEqualThan
+* Syntax: `GreaterEqualThan(grid1,grid2)`
+### LessThanCons
+* Syntax: `LessThan(grid1,grid2)`
+### LessEqualThan
+* Syntax: `LessEqualThan(grid1,grid2)`
+### EqualTo
+* Syntax: `EqualTo(grid1,grid2)`
