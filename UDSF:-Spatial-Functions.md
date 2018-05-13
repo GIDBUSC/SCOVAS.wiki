@@ -18,6 +18,9 @@ WHERE variable = "PRECCU" AND year = 1998 ORDER BY month
 ```
 * Example 2:
 ```sql
+/*
+Calculate the yearly number of extreme heat days between 1980 and 2015 in Los Angeles area (AOI = REGION.BboxOnMap). 
+*/
 drop view if exists daily;
 create view daily as
 select year,month,day,if(sum(if(Max_S(grid)>308.15,1,0))>=1,1,0) as isExtreme 
@@ -31,6 +34,7 @@ from daily
 group by year order by year asc
 visualize as vis.TimeSeries
 ```
+Try it yourself: http://gis.cas.sc.edu/scovas?id=8475969214283
 ### Min_S
 * Syntax: `Min_S(grid)` returns the minima of all cell values for each passed grid.
 * Example:
