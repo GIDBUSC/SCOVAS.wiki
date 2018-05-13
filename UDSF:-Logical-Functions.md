@@ -12,19 +12,17 @@ Returns a new grid with each cell value equals to the boolean result(1 for true,
 * Syntax: `EqualToCons(grid,floatValue)`
 * Example: functions used `GreaterThanCons, Max_S, Sum_T, Sum, IF`
 ```sql
-/*Analyze the number the extreme hot days in Colubmia, SC area from 1980 to 2015.*/
-CREATE VIEW dailymean AS
-SELECT year,month,day,Avg_T(grid) AS grid  
-FROM MST1NXMLD  
-WHERE variable='TSURF' AND year BETWEEN 1980 AND 2015 
-AOI = REGION.BBOX(33.945,34.059,-81.107,-80.970) /*Columbia, SC area*/
-GROUP BY year, month, day;
+/*Calculate the number of extreme heat days for each grid cell of each year for the world from 1980 to 2015.*/
+drop view if exists daily;
+create view Daily as
+select year,month,day,
+GreaterEqualThanCons(Sum_T(GreaterThanCons(grid,308.15)),1) as isExtreme from MST1NXMLD  
+where variable='TSURF' and year between 1980 and 2015 and AOI = REGION.World
+group by year,month,day;
 
-SELECT year,month,
-Sum(IF(Max_S(grid)>305.37,1,0)) AS extreme_days_x1,
-Render(Sum_T(GreaterThanCons(grid,305.37))) AS extreme_days_each_cell
-FROM dailymean   
-GROUP BY year,month ORDER BY year,month
+select year,Avg_S(Sum_T(isExtreme)) as global_heat_days_x, Render(Sum_T(isExtreme)) as extreme_map
+from Daily group by year order by year asc
+visualize as vis.TimeSeries,vis.Animation
 ```
 
 ## Logical Operations for two grids
