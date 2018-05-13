@@ -16,8 +16,7 @@ RoveWindow uses a moving window to define the neighbourhood for each cell in the
 by aggregating ten-year MERRA land data from 2001 to 2010*/
 SELECT hour,Render(RoveWindow(AVG_T(grid),3,"std"))
 FROM MST1NXMLD
-WHERE variable = 'TSURF'
-AND year BETWEEN 2001 and 2010 AND month = 7
+WHERE variable = 'TSURF'AND year BETWEEN 2001 and 2010 AND month = 7
 GROUP BY hour ORDER BY hour
 VISUALIZE AS vis.Animation	
 ```
