@@ -12,11 +12,14 @@ RoveWindow uses a moving window to define the neighbourhood for each cell in the
     * median
 * Example:
 ```sql
-/*Explore the hourly local variability of the July land surface temperature by aggregating the MERRA landdata from 2001 to 2010. */
-SELECT   hour, Render(RoveWindow(Avg_T(grid),"3","std")) FROM MST1NXMLD 
-WHERE    variable="TSURF" 
-AND      year BETWEEN 2001 AND 2010 
-AND      month=7  GROUP BY hour
+/*Explore the hourly local variability of the July land surface temperature 
+by aggregating ten-year MERRA land data from 2001 to 2010*/
+SELECT hour,Render(RoveWindow(AVG_T(grid),3,"std"))
+FROM MST1NXMLD
+WHERE variable = 'TSURF'
+AND year BETWEEN 2001 and 2010 AND month = 7
+GROUP BY hour ORDER BY hour
+VISUALIZE AS vis.Animation	
 ```
 ### RoveWindowBivariate
 RoveWindowBivariate uses a moving window to define the neighbourhood for each cell in the two input grids(often two variables), and all cells contained in the neighbourhood of the two grids are summarized using the statistical function to obtain a statistic. It produces a new grid with each cell summarizing its neighbouring cells of two grids based on a predefined operator, such as correlation. For example, we can use this function to calculate the focal correlation between variables such as precipitation and temperature. 
