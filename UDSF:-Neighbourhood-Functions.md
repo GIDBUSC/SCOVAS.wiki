@@ -1,5 +1,8 @@
-Neighbourhood Functions are used for supporting spatial neighbourhood analysis. It uses a moving window to define the neighbourhood for each cell in the grid, and all cells contained in the neighbourhood are summarized using the statistical function to obtain a statistic. This statistic is then assigned to the cell. Local transformation produces a new grid with each cell summarizing its neighbouring cells. Neighbourhood Functions coupled with temporal transformation provides a powerful method to explore the spatiotemporal dynamics of climate phenomena. 
+Neighbourhood Functions are used for supporting spatial neighbourhood analysis.  Coupled with Temporal Functions, Neighbourhood Functions provide a powerful method to explore the spatiotemporal dynamics of climate phenomena. 
+
 ### RoveWindow
+RoveWindow uses a moving window to define the neighbourhood for each cell in the grid, and all cells contained in the neighbourhood are summarized using the statistical function to obtain a statistic. This statistic is then assigned to the cell. It produces a new grid with each cell summarizing its neighbouring cells.
+
 * Syntax: `RoveWindow(grid,windowSize,statType)` returns a new grid. `windowSize `indicate the number of neighbor cells, .e.g. if windowSize=1, then it will be a 3 * 3 window.
    
    Currently supported statistic types(`statType`): 
