@@ -38,5 +38,14 @@ WHERE variable = "PRECCU" AND year BETWEEN 1979 and 2015 AND month = 7
 * Syntax: `Corr_T(grid1,grid2)` returns a correlation coefficient between grid1 and grid2  for cell location. Number of samples equals to then number of timestamps. 
 * Example:
 ```sql
-
+/*
+Calculate the correlation between precipitation and temperature at each grid cell of the whole world based on the hourly data in 2015.
+*/
+SELECT a.month,Render(Corr_T(a.grid,b.grid)) as PearsonR_map,AVG_S(Corr_T(a.grid,b.grid)) as meanR_x
+From MST1NXMLD a 
+	JOIN MST1NXMLD b ON (a.time = b.time)
+WHERE a.variable= "PRECTOT" and b.variable='TSURF' and a.year = 2015
+AND AOI = REGION.World
+GROUP BY a.month ORDER BY a.month 
+VISUALIZE AS vis.TimeSeries,vis.Animation
 ```
