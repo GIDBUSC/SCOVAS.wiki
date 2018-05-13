@@ -49,3 +49,4 @@ AND AOI = REGION.World
 GROUP BY a.month ORDER BY a.month 
 VISUALIZE AS vis.TimeSeries,vis.Animation
 ```
+Try it yourself: http://gis.cas.sc.edu/scovas?id=1526174913031
