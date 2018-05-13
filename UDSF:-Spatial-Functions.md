@@ -16,6 +16,21 @@ WHERE variable = "TSURF" AND year = 2010 AND month=10 ORDER BY time
 SELECT month, Max_S(grid) FROM MATMNXINT 
 WHERE variable = "PRECCU" AND year = 1998 ORDER BY month
 ```
+* Example 2:
+```sql
+drop view if exists daily;
+create view daily as
+select year,month,day,if(sum(if(Max_S(grid)>308.15,1,0))>=1,1,0) as isExtreme 
+from MST1NXMLD  
+where variable='TSURF' and year between 1980 and 2015 
+and AOI = REGION.BboxOnMap
+group by year,month,day;
+
+select year,sum(isExtreme) as extreme_days_x
+from daily
+group by year order by year asc
+visualize as vis.TimeSeries
+```
 ### Min_S
 * Syntax: `Min_S(grid)` returns the minima of all cell values for each passed grid.
 * Example:
