@@ -61,5 +61,13 @@ WHERE variable = "TSURF" AND time = 2010100104
 * Syntax: `Corr_S(grid1,grid2)` returns a correlation coefficient value(Pearson's r) between the cell values of grid1 and grid2.
 * Example:
 ```sql
-
+/*Calculate the correlation coefficient between temperature and precipitation for each month in 2015 in U.S.*/
+SELECT a.month,Corr_S(Avg_T(a.grid),Avg_T(b.grid)) as PearsonR_x
+From MST1NXMLD a 
+	JOIN MST1NXMLD b ON (a.time = b.time)
+WHERE a.variable= "PRECTOT" and b.variable='TSURF' and a.year = 2015
+AND AOI = REGION.BboxOnMap
+GROUP BY a.month ORDER BY a.month
+VISUALIZE AS vis.TimeSeries
 ```
+Try it yourself: http://gis.cas.sc.edu/scovas?id=1526173638857
