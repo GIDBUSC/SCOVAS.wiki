@@ -19,7 +19,7 @@ http://gis.cas.sc.edu/scovas/QueryClimate?operation=RetrieveResult&uid=YourQuery
 Example<br>
 http://gis.cas.sc.edu/scovas/QueryClimate?operation=RetrieveResult&uid=1526041763034
 
-### You can visualize/explore the result in the SCOVAS Portal.
+### You can visualize/explore the result in the SOVAS Portal.
 Syntax
 ```sql
 http://gis.cas.sc.edu/scovas?id=YourQueryId
