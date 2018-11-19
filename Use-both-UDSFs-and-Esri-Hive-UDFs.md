@@ -1,4 +1,4 @@
-#### You can use both UDSFs and Esri Hive Spatial functions(UDF) in SCOVAS seamlessly
+#### You can use both UDSFs and Esri Hive Spatial functions(UDF) in SOVAS seamlessly
 Following example shows the zonal statistics of NASA MERRA data using the world countries as the zone input. 
 * Example: http://gis.cas.sc.edu/scovas?id=1513521546674
 ```sql
